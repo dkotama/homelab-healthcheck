@@ -1,14 +1,14 @@
 # Health Check Server for Homelab
 
-A lightweight Go-based health check server that provides system monitoring and status information for your homelab servers. Perfect for monitoring Cockpit and other services with external monitoring tools.
+A lightweight Go-based health check server that provides system healthcheck and status information for your homelab servers. Perfect for healthcheck Cockpit and other services with external healthcheck tools.
 
 ## Features
 
 - 🔐 **Token-based authentication** to prevent unauthorized access
 - 📊 **Comprehensive system metrics**: uptime, CPU load, memory, disk usage
-- 🔧 **Service monitoring**: Check status of important services (Cockpit, SSH, etc.)
+- 🔧 **Service healthcheck**: Check status of important services (Cockpit, SSH, etc.)
 - 🐳 **Dockerized** for easy deployment
-- 📡 **JSON API** for easy integration with monitoring tools
+- 📡 **JSON API** for easy integration with healthcheck tools
 - 🏥 **Built-in health checks** for Docker
 - 🚀 **Lightweight** and efficient
 
@@ -118,7 +118,7 @@ Returns basic status without authentication:
 }
 ```
 
-## Integration with Monitoring Tools
+## Integration with Healthcheck Tools
 
 ### Uptime Kuma
 
@@ -134,7 +134,7 @@ Use the same URL format: `http://your-server:8080/?token=your-token`
 
 ### Grafana/Prometheus
 
-The JSON response can be easily parsed by monitoring tools that support JSON APIs.
+The JSON response can be easily parsed by healthcheck tools that support JSON APIs.
 
 ## Configuration
 
@@ -204,7 +204,7 @@ make shell
 
 ### Permission Issues
 
-The container needs host access for system monitoring. Ensure:
+The container needs host access for system healthcheck. Ensure:
 - `network_mode: host` is set
 - `pid: host` is set  
 - Volume mounts are properly configured
@@ -222,6 +222,6 @@ MIT License - feel free to modify and use in your homelab!
 PRs welcome! Some ideas for improvements:
 - Additional service checks
 - More detailed disk information  
-- Network interface monitoring
-- Container monitoring integration
+- Network interface healthcheck
+- Container healthcheck integration
 - Alerting capabilities

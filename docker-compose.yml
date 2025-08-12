@@ -1,20 +1,16 @@
-version: '3.8'
-
 services:
   healthcheck:
     build: .
     container_name: healthcheck-server
     restart: unless-stopped
-    ports:
-      - "8080:8080"
     environment:
-      - HEALTH_TOKEN=slkdjlaksjldkjsalkdjsa  # Change this to your secret token
-      - PORT=8080
+      - HEALTH_TOKEN=5f4738beb224f3ec7d18f8fd20590ac2bd90eaa0  # Change this to your secret token
+      - PORT=5005
     volumes:
       - /proc:/host/proc:ro
       - /sys:/host/sys:ro
       - /:/rootfs:ro
-      - /var/run/docker.sock:/var/run/docker.sock:ro  # Optional: for Docker monitoring
+      - /var/run/docker.sock:/var/run/docker.sock:ro  # Optional: for Docker healthcheck
     privileged: false
     network_mode: host  # Required to access host system information
     pid: host           # Required to read host processes and system info

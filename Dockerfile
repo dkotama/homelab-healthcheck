@@ -1,10 +1,10 @@
 # Build stage
-FROM golang:1.21-alpine AS builder
+FROM golang:1.24.6-alpine AS builder
 
 WORKDIR /app
 
-# Copy go mod files
-COPY go.mod go.sum ./
+# Copy go mod files (go.sum may not exist if no dependencies)
+COPY go.mod ./
 
 # Download dependencies
 RUN go mod download
@@ -18,11 +18,10 @@ RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o healthcheck .
 # Runtime stage
 FROM alpine:latest
 
-# Install required packages for system monitoring
+# Install required packages for system healthcheck
 RUN apk --no-cache add \
-    procfs \
     coreutils \
-    systemd \
+    util-linux \
     curl \
     ca-certificates
 
